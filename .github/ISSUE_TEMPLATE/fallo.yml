@@ -1,0 +1,29 @@
+name: Fallo
+description: Algo de Updaboxd no funciona como debería
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: ¿Qué ha pasado?
+      description: Qué hacías, qué esperabas y qué has visto.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Página de Letterboxd
+      placeholder: https://letterboxd.com/#updaboxd
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Updaboxd y de Chrome
+      placeholder: Updaboxd 0.4.0, Chrome 140
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Errores de consola
+      description: Los de la extensión empiezan por «[Updaboxd]». Revisa que no incluyan datos que no quieras publicar.
+      render: text

@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker name in the Cloudflare dashboard and "name" in package.json.
+  "name": "updaboxd",
+  "compatibility_date": "2026-12-01",
+  // Static assets only: there is no Worker script.
+  "assets": {
+    "directory": "./.output/public",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

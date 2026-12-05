@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Updaboxd",
+  "short_name": "Updaboxd",
+  "version": "0.4.0",
+  "description": "Sigue a directores y actores, recibe avisos de sus nuevas películas, mira próximos estrenos en tu país y revive tu diario: tal día como hoy y calendario.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Abrir Following en Letterboxd",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "unlimitedStorage", "alarms", "notifications"],
+  "host_permissions": ["https://letterboxd.com/*", "https://*.ltrbxd.com/*", "https://query.wikidata.org/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://letterboxd.com/*"],
+      "js": [
+        "src/core.js",
+        "src/api.js",
+        "src/ui.js",
+        "src/view-following.js",
+        "src/view-diary.js",
+        "src/content.js"
+      ],
+      "css": ["src/updaboxd.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

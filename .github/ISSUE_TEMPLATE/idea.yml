@@ -1,0 +1,14 @@
+name: Idea
+description: Algo que te gustaría que Updaboxd hiciera
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: ¿Qué echas en falta en Letterboxd?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: ¿Cómo te lo imaginas?
