@@ -16,6 +16,14 @@ Este archivo es la única fuente: la web genera desde aquí su página de cambio
 - Filmografía completa de una persona dentro de Following.
 - Aviso cuando una película anunciada recibe fecha de estreno en tu país.
 
+## [0.4.1] - 2026-12-05
+
+Una corrección en el Diario.
+
+### Corregido
+
+- El aviso que sale cuando no se detecta tu usuario ya no enlaza a una pestaña de Ajustes que no existe.
+
 ## [0.4.0] - 2026-12-05
 
 La extensión estrena nombre: Updaboxd.

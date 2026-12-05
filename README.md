@@ -40,7 +40,7 @@ Desde el código: haz lo mismo eligiendo la carpeta [`extension/`](extension/).
 ```
 extension/            La extensión. JavaScript puro, sin dependencias ni compilación
   dev/maqueta/        Imitación de Letterboxd para probarla sin conexión
-  README.md           Documentación técnica: arquitectura, datos, selectores
+  README.md           Qué hace la extensión y cómo se usa
 web/                  Web de presentación y descarga (Nuxt, generada en estático)
   scripts/            Empaqueta el .zip y lee el CHANGELOG antes de compilar
 tools/screenshots/    Genera las capturas de la web a partir de la extensión real
@@ -60,7 +60,7 @@ npm run build      # sitio estático en web/.output/public
 npm run preview    # compila y lo sirve con el emulador de Cloudflare
 ```
 
-Para la extensión no hay nada que compilar: cárgala desde `extension/` y pulsa ↻ tras cada cambio. La maqueta y la depuración se explican en [su README](extension/README.md).
+Para la extensión no hay nada que compilar: cárgala desde `extension/` y pulsa ↻ tras cada cambio. La maqueta se explica en [su README](extension/README.md#para-tocar-el-código).
 
 ### Rehacer las capturas
 
@@ -89,14 +89,16 @@ rm notes.tmp
 
 ## Despliegue en Cloudflare
 
-La web es un Worker de solo archivos estáticos ([`web/wrangler.jsonc`](web/wrangler.jsonc)). En **Workers & Pages → Create → Import a repository**:
+La web es un Worker de solo archivos estáticos. En **Workers & Pages → Create → Import a repository** sirven los valores por defecto:
 
 | Ajuste | Valor |
 |---|---|
 | Nombre del proyecto | `updaboxd` |
-| Root directory | `web` |
-| Build command | `npm run build` |
+| Root directory | `/` |
+| Build command | vacío |
 | Deploy command | `npx wrangler deploy` |
+
+El [`wrangler.jsonc`](wrangler.jsonc) de la raíz compila la web antes de subirla. También funciona con `web` como Root directory y `npm run build` como Build command, usando [`web/wrangler.jsonc`](web/wrangler.jsonc).
 
 Con un dominio propio, añade la variable de compilación `SITE_URL` para que las URL canónicas, el mapa del sitio y el canal Atom apunten a él.
 
@@ -104,7 +106,7 @@ También se puede publicar a mano con `cd web && npm run deploy`.
 
 ## Estado
 
-Updaboxd está en la serie 0.x. Letterboxd no ofrece una API abierta, así que la extensión lee el HTML de la web y un cambio en ella puede romper algo. Qué está comprobado en la web real y qué solo en la maqueta se detalla en la [sección 9 de la documentación técnica](extension/README.md#9-estado-qué-está-probado-y-qué-no).
+Updaboxd está en la serie 0.x. Letterboxd no ofrece una API abierta, así que la extensión lee el HTML de la web y un cambio en ella puede romper algo. Las partes más delicadas se cuentan en [el README de la extensión](extension/README.md#cosas-a-tener-en-cuenta).
 
 ## Licencia y créditos
 

@@ -1,0 +1,15 @@
+{
+  // Used when deploying from the repository root: builds the website first, then uploads it.
+  // When deploying from web/, Wrangler picks up web/wrangler.jsonc instead.
+  "name": "updaboxd",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "npm ci --prefix web && npm run build --prefix web"
+  },
+  // Static assets only: there is no Worker script.
+  "assets": {
+    "directory": "./web/.output/public",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

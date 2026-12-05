@@ -200,7 +200,7 @@
   R.views.diary = async function (root) {
     const s = await R.getSettings();
     if (!s.username) {
-      root.innerHTML = ui.empty('No sé cuál es tu usuario. Inicia sesión en Letterboxd o escríbelo en <a href="#updaboxd/ajustes">Ajustes</a>.');
+      root.innerHTML = ui.empty('No sé cuál es tu usuario. Inicia sesión en Letterboxd y recarga la página.');
       return;
     }
     const now = new Date();
